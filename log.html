@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    
+<div class="container" id="container">
+	<div class="form-container sign-up-container">
+		<form action="#">
+			<h1>Create Account</h1>
+			<div class="social-container">
+				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+			</div>
+			<span>or use your email for registration</span>
+			<input type="text" id="signupName" placeholder="Name" required />
+			<input type="email" id="signupEmail" placeholder="Email" required />
+			<input type="number" placeholder="Age" min="1" max="120" />
+			<input type="tel" placeholder="Phone No" pattern="[0-9]{10}" maxlength="10" />
+			<input type="text" placeholder="State" />
+			<select>
+				<option value="" disabled selected>Caste</option>
+				<option value="General">General</option>
+				<option value="OBC">OBC</option>
+				<option value="SC">SC</option>
+				<option value="ST">ST</option>
+				<option value="Other">Other</option>
+			</select>
+			<input type="password" id="signupPassword" placeholder="Password" required />
+			<div style="margin-top: 30px; text-align: center;">
+				<button id="signupBtn" type="submit" style="width: 100%; padding: 12px 0; background: #27ae60; color: #fff; border: none; border-radius: 30px; font-size: 1.1em; font-weight: 600; box-shadow: 0 2px 8px rgba(39,174,96,0.08); transition: background 0.2s;">Sign Up</button>
+			</div>
+		</form>
+	</div>
+	<div class="form-container sign-in-container">
+		<form action="#">
+			<h1>Sign in</h1>
+			<div class="social-container">
+				<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+				<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+				<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+			</div>
+			<span>or use your account</span>
+			<input type="email" id="loginEmail" placeholder="Email" required />
+			<input type="password" id="loginPassword" placeholder="Password" required />
+			<a href="#">Forgot your password?</a>
+			<button id="loginBtn" type="submit">Sign In</button>
+		</form>
+	</div>
+	<div class="overlay-container">
+		<div class="overlay">
+			<div class="overlay-panel overlay-left">
+				<h1>Welcome Back!</h1>
+				<p>To keep connected with us please login with your personal info</p>
+				<button class="ghost" id="signIn">Sign In</button>
+			</div>
+			<div class="overlay-panel overlay-right">
+				<h1>Hello, Friend!</h1>
+				<p>Enter your personal details and start journey with us</p>
+				<button class="ghost" id="signUp">Sign Up</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<footer>
+</footer>
+<div id="signupSuccessModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;align-items:center;justify-content:center;">
+	<div style="background:#fff;padding:32px 40px;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.18);text-align:center;max-width:90vw;">
+		<h2 style="color:#27ae60;">Sign Up Successful!</h2>
+		<p>Your account has been created.<br>Redirecting to home...</p>
+	</div>
+</div>
+<script>
+// SIGNUP HANDLER
+document.querySelector('.sign-up-container form').onsubmit = function(e) {
+	e.preventDefault();
+	const name = document.getElementById('signupName').value;
+	const email = document.getElementById('signupEmail').value;
+	const password = document.getElementById('signupPassword').value;
+	if(!name || !email || !password) return;
+	// Save user to agriUsers array in localStorage
+	let users = JSON.parse(localStorage.getItem('agriUsers') || '[]');
+	if (!users.some(u => u.email === email)) {
+		users.push({ name, email, password });
+		localStorage.setItem('agriUsers', JSON.stringify(users));
+	}
+	// Show popup
+	document.getElementById('signupSuccessModal').style.display = 'flex';
+	setTimeout(() => {
+		window.location.href = 'index.html';
+	}, 1800);
+};
+// LOGIN HANDLER
+document.querySelector('.sign-in-container form').onsubmit = function(e) {
+	e.preventDefault();
+	const email = document.getElementById('loginEmail').value;
+	const password = document.getElementById('loginPassword').value;
+	let users = JSON.parse(localStorage.getItem('agriUsers') || '[]');
+	const user = users.find(u => u.email === email && u.password === password);
+	if(user) {
+		localStorage.setItem('agriLoggedIn', '1');
+		localStorage.setItem('agriCurrentUser', email);
+		window.location.href = 'index.html';
+	} else {
+		alert('Invalid email or password. Please try again or sign up.');
+	}
+};
+</script>
+</footer>
+<script src="js/jsfile.js"></script>
+</body>
+</html>

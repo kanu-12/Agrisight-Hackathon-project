@@ -1,0 +1,679 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>AgriSight &mdash; Modern Agriculture & Farm Landing</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Free HTML5 Website Template by freehtml5.co" />
+	<meta name="keywords" content="free website templates, free html5, free template, free bootstrap, free website template, html5, css3, mobile first, responsive" />
+	<meta name="author" content="freehtml5.co" />
+
+	<!-- 
+	//////////////////////////////////////////////////////
+
+	FREE HTML5 TEMPLATE 
+	DESIGNED & DEVELOPED by FreeHTML5.co
+		
+	Website: 		http://freehtml5.co/
+	Email: 			info@freehtml5.co
+	Twitter: 		http://twitter.com/fh5co
+	Facebook: 		https://www.facebook.com/fh5co
+
+	//////////////////////////////////////////////////////
+	 -->
+
+  	<!-- Facebook and Twitter integration -->
+	<meta property="og:title" content=""/>
+	<meta property="og:image" content=""/>
+	<meta property="og:url" content=""/>
+	<meta property="og:site_name" content=""/>
+	<meta property="og:description" content=""/>
+	<meta name="twitter:title" content="" />
+	<meta name="twitter:image" content="" />
+	<meta name="twitter:url" content="" />
+	<meta name="twitter:card" content="" />
+
+	<link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
+	
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Icomoon Icon Fonts-->
+	<link rel="stylesheet" href="css/icomoon.css">
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Flexslider  -->
+	<link rel="stylesheet" href="css/flexslider.css">
+
+	<!-- Theme style  -->
+	<link rel="stylesheet" href="css/style.css">
+
+	<!-- Modernizr JS -->
+	<script src="js/modernizr-2.6.2.min.js"></script>
+	<!-- FOR IE9 below -->
+	<!--[if lt IE 9]>
+	<script src="js/respond.min.js"></script>
+	<![endif]-->
+
+	</head>
+	<body>
+<script>
+// Redirect to login if not logged in
+if (!localStorage.getItem('agriLoggedIn')) {
+	window.location.href = 'log.html';
+}
+</script>
+		
+	<div class="fh5co-loader"></div>
+	
+	<div id="page">
+	<nav class="fh5co-nav" role="navigation">
+		<!-- <div class="top-menu"> -->
+			<div class="container">
+
+				<div class="row" style="position:relative;">
+					<div class="col-xs-12 text-center logo-wrap" style="position:relative;">
+						<div id="fh5co-logo"><a href="index.html">AgriSight<span>.</span></a></div>
+						<div id="account-menu-container" style="position:absolute;top:50%;right:20px;transform:translateY(-50%);z-index:1000;"></div>
+						<input type="file" id="avatar-upload" accept="image/*" style="display:none;" />
+						<div id="account-dropdown" style="display:none; position:absolute; right:0; top:60px; background:#222; color:#fff; border-radius:16px; box-shadow:0 2px 16px rgba(0,0,0,0.2); min-width:320px; padding:24px 0 12px 0; font-family:sans-serif;">
+							<div style="display:flex; align-items:center; flex-direction:column;">
+								<div id="dropdown-avatar" style="width:72px; height:72px; border-radius:50%; background:#4caf50; display:flex; align-items:center; justify-content:center; font-size:36px; color:#fff; margin-bottom:8px; overflow:hidden; cursor:pointer;"></div>
+								<div id="dropdown-email" style="font-size:15px; color:#ccc; margin-bottom:4px;"></div>
+							</div>
+							<div style="text-align:center; margin:12px 0 8px 0; font-size:20px; font-weight:500;" id="dropdown-greeting"></div>
+							<div style="display:flex; justify-content:center; margin-bottom:12px;">
+								<button id="manage-account-btn" style="background:none; border:1px solid #4caf50; color:#4caf50; border-radius:20px; padding:4px 18px; font-size:14px; cursor:pointer;">Manage your Account</button>
+							</div>
+							<div style="border-top:1px solid #444; margin:8px 0 0 0;"></div>
+							<div style="display:flex; flex-direction:column; gap:4px; margin:12px 0 0 0;">
+								<button id="add-account-btn" style="background:none; border:none; color:#fff; text-align:left; padding:8px 24px; font-size:16px; cursor:pointer; display:flex; align-items:center; gap:8px;">
+									<span style="font-size:20px;">+</span> Add account
+								</button>
+								<button id="signout-btn" style="background:none; border:none; color:#fff; text-align:left; padding:8px 24px; font-size:16px; cursor:pointer; display:flex; align-items:center; gap:8px;">
+									<span style="font-size:18px;">&#8594;</span> Sign out
+								</button>
+							</div>
+						</div>
+						<script>
+						function renderAccountMenu() {
+							const container = document.getElementById('account-menu-container');
+							const loggedIn = localStorage.getItem('agriLoggedIn');
+							const currentEmail = localStorage.getItem('agriCurrentUser');
+							const users = JSON.parse(localStorage.getItem('agriUsers') || '[]');
+							const user = users.find(u => u.email === currentEmail);
+							const avatar = currentEmail ? localStorage.getItem('agriAvatar_' + currentEmail) : null;
+							container.innerHTML = '';
+							let btn;
+							if(user && loggedIn === '1') {
+								btn = document.createElement('div');
+								btn.id = 'avatar-btn';
+								btn.style.width = '48px';
+								btn.style.height = '48px';
+								btn.style.borderRadius = '50%';
+								btn.style.background = '#4caf50';
+								btn.style.display = 'flex';
+								btn.style.alignItems = 'center';
+								btn.style.justifyContent = 'center';
+								btn.style.color = '#fff';
+								btn.style.fontSize = '22px';
+								btn.style.cursor = 'pointer';
+								btn.style.overflow = 'hidden';
+								btn.style.position = 'relative';
+								if(avatar) {
+									btn.innerHTML = `<img src="${avatar}" alt="avatar" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;">`;
+								} else {
+									const initial = user.email ? user.email[0].toUpperCase() : '?';
+									btn.innerHTML = `<span style='width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#222831;color:#fff;font-size:1.3em;font-weight:bold;border-radius:50%;'>${initial}</span>`;
+								}
+								btn.onclick = function(e) {
+									e.stopPropagation();
+									updateDropdown();
+									const dropdown = document.getElementById('account-dropdown');
+									dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+								};
+							} else {
+								btn = document.createElement('button');
+								btn.textContent = 'Login';
+								btn.style.background = '#27ae60';
+								btn.style.color = '#fff';
+								btn.style.border = 'none';
+								btn.style.borderRadius = '24px';
+								btn.style.padding = '10px 28px';
+								btn.style.fontSize = '18px';
+								btn.style.cursor = 'pointer';
+								btn.onclick = function(e) {
+									e.stopPropagation();
+									updateDropdown();
+									const dropdown = document.getElementById('account-dropdown');
+									dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+								};
+							}
+							container.appendChild(btn);
+						}
+
+						function updateDropdown() {
+							const currentEmail = localStorage.getItem('agriCurrentUser');
+							const users = JSON.parse(localStorage.getItem('agriUsers') || '[]');
+							const user = users.find(u => u.email === currentEmail);
+							const avatar = currentEmail ? localStorage.getItem('agriAvatar_' + currentEmail) : null;
+							const dropdown = document.getElementById('account-dropdown');
+							const avatarDiv = document.getElementById('dropdown-avatar');
+							if(user) {
+								if(avatar) {
+									avatarDiv.innerHTML = `<img src="${avatar}" alt="avatar" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;cursor:pointer;">`;
+									avatarDiv.onclick = function(e) {
+										e.stopPropagation();
+										document.getElementById('avatar-upload').click();
+									};
+								} else {
+									const initial = user.email ? user.email[0].toUpperCase() : '?';
+									avatarDiv.innerHTML = `<span style='width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#222831;color:#fff;font-size:2em;font-weight:bold;border-radius:50%;cursor:pointer;'>${initial}</span>`;
+									avatarDiv.onclick = function(e) {
+										e.stopPropagation();
+										document.getElementById('avatar-upload').click();
+									};
+								}
+								document.getElementById('dropdown-email').textContent = user.email;
+								document.getElementById('dropdown-greeting').textContent = 'Hi, ' + (user.name ? user.name.split(' ')[0] : user.email.split('@')[0]) + '!';
+							} else {
+								avatarDiv.innerHTML = '';
+								document.getElementById('dropdown-email').textContent = '';
+								document.getElementById('dropdown-greeting').textContent = '';
+							}
+						}
+
+						document.addEventListener('DOMContentLoaded', function() {
+							renderAccountMenu();
+							// Hide dropdown on outside click
+							document.addEventListener('click', function(e) {
+								const dropdown = document.getElementById('account-dropdown');
+								if (dropdown) dropdown.style.display = 'none';
+							});
+							// Prevent dropdown from closing when clicking inside
+							const dropdown = document.getElementById('account-dropdown');
+							if (dropdown) {
+								dropdown.addEventListener('click', function(e) {
+									e.stopPropagation();
+								});
+							}
+							// Manage Account
+							document.getElementById('manage-account-btn').onclick = function() {
+								alert('Account management coming soon!');
+							};
+							// Add Account
+							document.getElementById('add-account-btn').onclick = function() {
+								window.location.href = 'log.html';
+							};
+							// Sign Out
+							document.getElementById('signout-btn').onclick = function() {
+							const currentEmail = localStorage.getItem('agriCurrentUser');
+							if(currentEmail) localStorage.removeItem('agriAvatar_' + currentEmail);
+							localStorage.removeItem('agriLoggedIn');
+							localStorage.removeItem('agriCurrentUser');
+							window.location.href = 'log.html';
+							};
+						});
+						document.getElementById('avatar-upload').addEventListener('change', function(e) {
+							const file = e.target.files[0];
+							const currentEmail = localStorage.getItem('agriCurrentUser');
+							if(file && currentEmail) {
+								const reader = new FileReader();
+								reader.onload = function(evt) {
+									localStorage.setItem('agriAvatar_' + currentEmail, evt.target.result);
+									renderAccountMenu();
+								};
+								reader.readAsDataURL(file);
+							}
+						});
+						</script>
+					</div>
+					<div class="col-xs-12 text-center menu-1 menu-wrap">
+						<ul>
+							<li class="active"><a href="index.html">Home</a></li>
+							<li class="has-dropdown">
+								<a href="bots.html">AI BOTS</a>
+								<ul class="dropdown">
+									<li><a href="pest-detection.html">Pest Detection</a></li>
+									<li><a href="soil-testing.html">Soil Testing</a></li>
+									<li><a href="irrigation.html">Irrigation</a></li>
+									<li><a href="crop-management.html">Crop Management</a></li>
+									<li><a href="power-bi-dashboard.html">Power BI Dashboard</a></li>
+									<li class="active"><a href="finance-ai.html">Finance AI</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+				
+			</div>
+		<!-- </div> -->
+	</nav>
+
+	<header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner" style="background-image: url(sunny-meadow-landscape_1112-134.jpg);" data-stellar-background-ratio="0.5">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="display-t js-fullheight">
+						<div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
+							<h1>Cultivating the Future <em>&amp;</em> Using AI to Empower Farmers</h1>
+							<h2>Modern Agriculture for a Sustainable Future</h2>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<div id="fh5co-about" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+					<img src="images/img/crop_management.jpeg" alt="Crop Management AI Bot" style="width: 800px; height:500px">
+				</div>
+				<div class="col-md-5 col-md-push-1 animate-box">
+					<div class="section-heading">
+						<h2 	font-size: 1.3em;">Crop Management</h2>
+						<p style="color: #00FFFF; font-size: 1.15em;">Our AI-powered Crop Management system helps farmers monitor crop health, predict yields, and optimize every stage of the growing cycle. Leveraging real-time data and smart analytics, we empower you to make informed decisions for a more productive and sustainable farm.</p>
+						<p style="color: #00FFFF; font-size: 1.15em;">From planting to harvest, let technology guide your success in agriculture.</p>
+						<p><a href="crop-management.html" class="btn btn-primary btn-outline">Crop BOT</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Pest Detection Section -->
+	<div id="fh5co-pest" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+					<img src="images/img/pestdetectionimg1.png" alt="Pest Detection AI Bot" style="width: 800px; height:500px">
+				</div>
+				<div class="col-md-5 col-md-push-1 animate-box">
+					<div class="section-heading">
+						<h2 style="font-size: 1.3em;">Pest Detection</h2>
+						<p style="color: #00FFFF; font-size: 1.15em;">Detect pests early and protect your crops with our AI-powered Pest Detection system. Upload images or describe symptoms, and our bot will help you identify threats and recommend solutions for healthy, thriving plants.</p>
+						<p style="color: #00FFFF; font-size: 1.15em;">Stay ahead of infestations and minimize crop loss with smart pest management.</p>
+						<p><a href="pest-detection.html" class="btn btn-primary btn-outline">Pest BOT</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Soil Testing Section -->
+	<div id="fh5co-soil" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+					<img src="images/img/soilimg2.jpg" alt="Soil Testing AI Bot" style="width: 800px; height:500px">
+				</div>
+				<div class="col-md-5 col-md-push-1 animate-box">
+					<div class="section-heading">
+						<h2 style="font-size: 1.3em;">Soil Testing</h2>
+						<p style="color: #00FFFF; font-size: 1.15em;">Analyze your soil's health and composition with our AI-driven Soil Testing bot. Get instant insights on nutrients, pH, and recommendations for optimal crop growth by uploading images or entering test data.</p>
+						<p style="color: #00FFFF; font-size: 1.15em;">Empower your farm with data-driven soil management for better yields.</p>
+						<p><a href="soil-testing.html" class="btn btn-primary btn-outline">Soil BOT</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Irrigation Section -->
+	<div id="fh5co-irrigation" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+					<img src="images/img/irrigatin.webp" alt="Irrigation AI Bot" style="width: 800px; height:500px">
+				</div>
+				<div class="col-md-5 col-md-push-1 animate-box">
+					<div class="section-heading">
+						<h2 style="font-size: 1.3em;">Irrigation</h2>
+						<p style="color: #00FFFF; font-size: 1.15em;">Optimize water usage and boost crop health with our AI-powered Irrigation bot. Get recommendations based on soil moisture, weather, and crop needs for efficient, sustainable watering.</p>
+						<p style="color: #00FFFF; font-size: 1.15em;">Save water, reduce costs, and maximize yields with smart irrigation management.</p>
+						<p><a href="irrigation.html" class="btn btn-primary btn-outline">Irrigation BOT</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="fh5co-powerbi" class="fh5co-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+                <img src="WhatsApp Image 2025-09-09 at 01.24.54_c585a952.jpg" alt="Power BI Dashboard" style="width: 800px; height:500px">
+            </div>
+            <div class="col-md-5 col-md-push-1 animate-box">
+                <div class="section-heading">
+                    <h2 style="font-size: 1.3em;">Power BI</h2>
+                    <p style="color: #00FFFF; font-size: 1.15em;">Unlock insights with interactive Power BI dashboards. Visualize agricultural trends, crop performance, and resource usage in real time for better decision-making.</p>
+                    <p style="color: #00FFFF; font-size: 1.15em;">Monitor key metrics, customize reports, and transform farm data into actionable strategies with a few clicks.</p>
+                    <p><a href="final_thematic_dashboards.pbix" class="btn btn-primary btn-outline">View Power BI Dashboard</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="fh5co-finance-ai" class="fh5co-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-pull-4 img-wrap animate-box" data-animate-effect="fadeInLeft">
+                <img src="images/img/fin'.jpg" alt="Finance AI Bot" style="width: 800px; height:500px">
+            </div>
+            <div class="col-md-5 col-md-push-1 animate-box">
+                <div class="section-heading">
+                    <h2 style="font-size: 1.3em;">Finance AI</h2>
+                    <p style="color: #00FFFF; font-size: 1.15em;">Make smarter financial decisions with our AI-powered Finance Bot. Get predictive insights on costs, revenues, and profitability tailored for agriculture and agribusiness.</p>
+                    <p style="color: #00FFFF; font-size: 1.15em;">Track expenses, forecast income, and optimize investments with intelligent, data-driven recommendations.</p>
+                    <p><a href="finance-ai.html" class="btn btn-primary btn-outline">Finance AI BOT</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+	<!-- <div id="fh5co-featured-menu" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 fh5co-heading animate-box">
+					<h2>Featured Crops</h2>
+					<div class="row">
+						<div class="col-md-6">
+							<p>Explore our selection of fresh, organic produce grown with care and dedication. From seasonal vegetables to farm-fresh fruits, AgriSite brings you the best of the harvest, every day.</p>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
+					<div class="fh5co-item">
+						<img src="images/gallery_9.jpeg" class="img-responsive" alt="Free Restaurant Bootstrap Website Template by FreeHTML5.co">
+						<h3>Bake Potato Pizza</h3>
+						<span class="fh5co-price">$20<sup>.50</sup></span>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos nihil cupiditate ut vero alias quaerat inventore molestias vel suscipit explicabo.</p>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
+					<div class="fh5co-item margin_top">
+						<img src="images/gallery_8.jpeg" class="img-responsive" alt="Free Restaurant Bootstrap Website Template by FreeHTML5.co">
+						<h3>Salted Fried Chicken</h3>
+						<span class="fh5co-price">$19<sup>.00</sup></span>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos nihil cupiditate ut vero alias quaerat inventore molestias vel suscipit explicabo.</p>
+					</div>
+				</div>
+				<div class="clearfix visible-sm-block visible-xs-block"></div>
+				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
+					<div class="fh5co-item">
+						<img src="images/gallery_7.jpeg" class="img-responsive" alt="Free Restaurant Bootstrap Website Template by FreeHTML5.co">
+						<h3>Italian Sauce Mushroom</h3>
+						<span class="fh5co-price">$17<sup>.99</sup></span>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos nihil cupiditate ut vero alias quaerat inventore molestias vel suscipit explicabo.</p>
+					</div>
+				</div>
+				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
+					<div class="fh5co-item margin_top">
+						<img src="images/gallery_6.jpeg" class="img-responsive" alt="Free Restaurant Bootstrap Website Template by FreeHTML5.co">
+						<h3>Fried Potato w/ Garlic</h3>
+						<span class="fh5co-price">$22<sup>.50</sup></span>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos nihil cupiditate ut vero alias quaerat inventore molestias vel suscipit explicabo.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+	<!-- <div id="fh5co-featured-testimony" class="fh5co-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 fh5co-heading animate-box">
+					<h2>Testimony</h2>
+					<div class="row">
+						<div class="col-md-6">
+							<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis ab debitis sit itaque totam, a maiores nihil, nulla magnam porro minima officiis! Doloribus aliquam voluptates corporis et tempora consequuntur ipsam, itaque, nesciunt similique commodi omnis.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-5 animate-box img-to-responsive animate-box" data-animate-effect="fadeInLeft">
+						<img src="images/person_1.jpg" alt="">
+				</div>
+				<div class="col-md-7 animate-box" data-animate-effect="fadeInRight">
+					<blockquote>
+						<p> &ldquo; Quantum ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis ab debitis sit itaque totam, a maiores nihil, nulla magnam porro minima officiis! Doloribus aliquam voluptates corporis et tempora consequuntur ipsam. &rdquo;</p>
+						<p class="author"><cite>&mdash; Jane Smith</cite></p>
+					</blockquote>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+	<!-- <div id="fh5co-slider" class="fh5co-section animate-box">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 animate-box">
+					<div class="fh5co-heading">
+						<h2>Our Best <em>&amp;</em> Unique Menu</h2>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis ab debitis sit itaque totam, a maiores nihil, nulla magnam porro minima officiis!</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-md-push-1 animate-box">
+					<aside id="fh5co-slider-wrwap">
+					<div class="flexslider">
+						<ul class="slides">
+					   	<li style="background-image: url(images/gallery_7.jpeg);">
+					   		<div class="overlay-gradient"></div>
+					   		<div class="container-fluid">
+					   			<div class="row">
+						   			<div class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+						   				<div class="slider-text-inner">
+						   					<div class="desc">
+													<h2>Crab <em>with</em> Curry Sources</h2>
+													<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt eveniet quae, numquam magnam doloribus eligendi ratione rem, consequatur quos natus voluptates est totam magni! Nobis a temporibus, ipsum repudiandae dolorum.</p>
+													<p><a href="#" class="btn btn-primary btn-outline">Learn More</a></p>
+						   					</div>
+						   				</div>
+						   			</div>
+						   		</div>
+					   		</div>
+					   	</li>
+					   	<li style="background-image: url(images/gallery_6.jpeg);">
+					   		<div class="overlay-gradient"></div>
+					   		<div class="container-fluid">
+					   			<div class="row">
+						   			<div class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+						   				<div class="slider-text-inner">
+						   					<div class="desc">
+													<h2>Tuna <em>&amp;</em> Roast Beef</h2>
+													<p>Ink is a free html5 bootstrap and a multi-purpose template perfect for any type of websites. A combination of a minimal and modern design template. The features are big slider on homepage, smooth animation, product listing and many more</p>
+													<p><a href="#" class="btn btn-primary btn-outline">Learn More</a></p>
+						   					</div>
+						   				</div>
+						   			</div>
+						   		</div>
+					   		</div>
+					   	</li>
+					   	<li style="background-image: url(images/gallery_5.jpeg);">
+					   		<div class="overlay-gradient"></div>
+					   		<div class="container-fluid">
+					   			<div class="row">
+						   			<div class="col-md-12 col-md-offset-0 col-md-pull-10 slider-text slider-text-bg">
+						   				<div class="slider-text-inner">
+						   					<div class="desc">
+													<h2>Egg <em>with</em> Mushroom</h2>
+													<p>Ink is a free html5 bootstrap and a multi-purpose template perfect for any type of websites. A combination of a minimal and modern design template. The features are big slider on homepage, smooth animation, product listing and many more</p>
+													<p><a href="#" class="btn btn-primary btn-outline">Learn More</a></p>
+						   					</div>
+						   				</div>
+						   			</div>
+						   		</div>
+					   		</div>
+					   	</li>		   	
+					  	</ul>
+				  	</div>
+				</aside>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+	<!-- <div id="fh5co-blog" class="fh5co-section">
+		<div class="container">
+			<div class="row animate-box">
+				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading animate-box">
+					<h2>Events</h2>
+					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eius, consequatur. Aliquam quaerat pariatur repellendus veniam nemo, saepe, culpa eius aspernatur cumque suscipit quae nobis illo tempora. Eum veniam necessitatibus, blanditiis facilis quidem dolore! Dolorem, molestiae.</p>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-4">
+					<div class="fh5co-blog animate-box">
+						<a href="#" class="blog-bg" style="background-image: url(images/gallery_1.jpeg);"></a>
+						<div class="blog-text">
+							<span class="posted_on">Feb. 15th 2016</span>
+							<h3><a href="#">Photoshoot On The Street</a></h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<ul class="stuff">
+								<li><i class="icon-heart2"></i>1.2K</li>
+								<li><i class="icon-eye2"></i>2K</li>
+								<li><a href="#">Read More<i class="icon-arrow-right22"></i></a></li>
+							</ul>
+						</div> 
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="fh5co-blog animate-box">
+						<a href="#" class="blog-bg" style="background-image: url(images/gallery_2.jpeg);"></a>
+						<div class="blog-text">
+							<span class="posted_on">Feb. 15th 2016</span>
+							<h3><a href="#">Surfing at Philippines</a></h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<ul class="stuff">
+								<li><i class="icon-heart2"></i>1.2K</li>
+								<li><i class="icon-eye2"></i>2K</li>
+								<li><a href="#">Read More<i class="icon-arrow-right22"></i></a></li>
+							</ul>
+						</div> 
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="fh5co-blog animate-box">
+						<a href="#" class="blog-bg" style="background-image: url(images/gallery_3.jpeg);"></a>
+						<div class="blog-text">
+							<span class="posted_on">Feb. 15th 2016</span>
+							<h3><a href="#">Focus On Uderwater</a></h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<ul class="stuff">
+								<li><i class="icon-heart2"></i>1.2K</li>
+								<li><i class="icon-eye2"></i>2K</li>
+								<li><a href="#">Read More<i class="icon-arrow-right22"></i></a></li>
+							</ul>
+						</div> 
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div id="fh5co-started" class="fh5co-section animate-box" style="background-image: url(images/hero_1.jpeg);" data-stellar-background-ratio="0.5">
+		<div class="overlay"></div>
+		<div class="container">
+			<div class="row animate-box">
+				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+					<h2>Book a Table</h2>
+					<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae enim quae vitae cupiditate, sequi quam ea id dolor reiciendis consectetur repudiandae. Rem quam, repellendus veniam ipsa fuga maxime odio? Eaque!</p>
+					<p><a href="reservation.html" class="btn btn-primary btn-outline">Book Now</a></p>
+				</div>
+			</div>
+		</div>
+	</div>
+ -->
+
+	<footer id="fh5co-footer" role="contentinfo" class="fh5co-section">
+		<div class="container">
+			<div class="row row-pb-md">
+				<div class="col-md-4 fh5co-widget">
+					<h4>Tasty</h4>
+					<p>Facilis ipsum reprehenderit nemo molestias. Aut cum mollitia reprehenderit. Eos cumque dicta adipisci architecto culpa amet.</p>
+				</div>
+				<div class="col-md-2 col-md-push-1 fh5co-widget">
+					<h4>Links</h4>
+					<ul class="fh5co-footer-links">
+						<li><a href="#">Home</a></li>
+						<li><a href="#">About</a></li>
+						<li><a href="#">Menu</a></li>
+						<li><a href="#">Gallery</a></li>
+					</ul>
+				</div>
+
+				<div class="col-md-2 col-md-push-1 fh5co-widget">
+					<h4>Categories</h4>
+					<ul class="fh5co-footer-links">
+						<li><a href="#">Landing Page</a></li>
+						<li><a href="#">Real Estate</a></li>
+						<li><a href="#">Personal</a></li>
+						<li><a href="#">Business</a></li>
+						<li><a href="#">e-Commerce</a></li>
+					</ul>
+				</div>
+
+				<div class="col-md-4 col-md-push-1 fh5co-widget">
+					<h4>Contact Information</h4>
+					<ul class="fh5co-footer-links">
+						<li>198 West 21th Street, <br> Suite 721 New York NY 10016</li>
+						<li><a href="tel://1234567920">+ 1235 2355 98</a></li>
+						<li><a href="mailto:info@yoursite.com">info@yoursite.com</a></li>
+						<li><a href="http://https://freehtml5.co">freehtml5.co</a></li>
+					</ul>
+				</div>
+
+			</div>
+
+			<div class="row copyright">
+				<div class="col-md-12 text-center">
+					<p>
+						<small class="block">&copy; 2016 Free HTML5. All Rights Reserved.</small> 
+						<small class="block">Designed by <a href="http://freehtml5.co/" target="_blank">FreeHTML5.co</a> Demo Images: <a href="http://unsplash.co/" target="_blank">Unsplash</a></small>
+					</p>
+					<p>
+						<ul class="fh5co-social-icons">
+							<li><a href="#"><i class="icon-twitter2"></i></a></li>
+							<li><a href="#"><i class="icon-facebook2"></i></a></li>
+							<li><a href="#"><i class="icon-linkedin2"></i></a></li>
+							<li><a href="#"><i class="icon-dribbble2"></i></a></li>
+						</ul>
+					</p>
+				</div>
+			</div>
+
+		</div>
+	</footer>
+	</div>
+
+	<div class="gototop js-top">
+		<a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
+	</div>
+	
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery Easing -->
+	<script src="js/jquery.easing.1.3.js"></script>
+	<!-- Bootstrap -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.waypoints.min.js"></script>
+	<!-- Waypoints -->
+	<script src="js/jquery.stellar.min.js"></script>
+	<!-- Flexslider -->
+	<script src="js/jquery.flexslider-min.js"></script>
+	<!-- Main -->
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+
